@@ -1,0 +1,46 @@
+
+services:
+  php:
+    build: .
+    container_name: food-app_php
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_NAME: food_menu
+      DB_USER: root
+      DB_PASS: secret
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: food-app-db
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: food_menu
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/1.sql  
+
+  phpmyadmin:  
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: food-app-pma
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: secret
+    depends_on:
+      - db
+
+volumes:
+  db-data:
