@@ -1,46 +1,54 @@
-
 services:
   php:
     build: .
-    container_name: food-app_php
+    container_name: foodapp-php
     ports:
       - "8080:80"
     volumes:
       - .:/var/www/html
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+        restart: true
     environment:
-      DB_HOST: db
-      DB_NAME: food_menu
-      DB_USER: root
-      DB_PASS: secret
-    restart: unless-stopped
+      DB_HOST: ${DB_HOST}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
 
   db:
-    image: mysql:8.0
-    container_name: food-app-db
-    restart: unless-stopped
+    image: mysql:8
+    container_name: foodapp-db
+    restart: always
     ports:
       - "3306:3306"
     environment:
-      MYSQL_ROOT_PASSWORD: secret
-      MYSQL_DATABASE: food_menu
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
     volumes:
       - db-data:/var/lib/mysql
-      - ./init.sql:/docker-entrypoint-initdb.d/1.sql  
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$${MYSQL_ROOT_PASSWORD} || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 
-  phpmyadmin:  
+  phpmyadmin:
     image: phpmyadmin/phpmyadmin:latest
-    container_name: food-app-pma
-    restart: unless-stopped
+    container_name: foodapp-pma
+    restart: always
     ports:
       - "8081:80"
     environment:
-      PMA_HOST: db
-      PMA_USER: root
-      PMA_PASSWORD: secret
+      PMA_HOST: ${PMA_HOST}
+      PMA_USER: ${PMA_USER}
+      PMA_PASSWORD: ${PMA_PASSWORD}
+      UPLOAD_LIMIT: 128M
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
 volumes:
   db-data:

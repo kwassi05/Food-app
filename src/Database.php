@@ -12,10 +12,10 @@ class Database
 
     public function __construct()
     {
-        $host = $_ENV['DB_HOST'] ?? 'db';
-        $db   = $_ENV['DB_NAME'] ?? 'food_menu';
-        $user = $_ENV['DB_USER'] ?? 'root';
-        $pass = $_ENV['DB_PASS'] ?? 'secret';
+        $host = $_ENV['DB_HOST'] ?? getenv('DB_HOST') ?: 'db';
+        $db   = $_ENV['DB_NAME'] ?? getenv('DB_NAME') ?: 'food_menu';
+        $user = $_ENV['DB_USER'] ?? getenv('DB_USER') ?: 'root';
+        $pass = $_ENV['DB_PASS'] ?? getenv('DB_PASS') ?: 'secret';
 
         $dsn = "mysql:host={$host};dbname={$db};charset=utf8mb4";
 

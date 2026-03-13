@@ -18,5 +18,5 @@ CREATE TABLE foods (
 INSERT INTO foods (nom, prix, categorie, description) VALUES
 ('Big Mac', 5.50, 'burger', 'Burger classique au boeuf'),
 ('Pizza Margherita', 12.00, 'pizza', 'Pizza tomate mozzarella'),
-('Salade César', 9.50, 'salade', 'Salade César au poulet'),
-('Entrecôte grillée', 18.90, 'viande', 'Viande grillée avec accompagnement');
+('Salade Marocaine', 9.50, 'salade', 'Salade Marocaine au poulet'),
+('Cuisse de Boeuf', 18.90, 'viande', 'Viande grillée avec accompagnement');
